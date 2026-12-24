@@ -4,7 +4,7 @@ Written 2026-09-10 for the first two-PC test. Everything before this was two gam
 processes on one PC. **This page is for the person — or the Claude session — on the
 OTHER machine**: how to get the code, build it, run it, and connect to the host.
 
-The host is mitch's PC. Its details are in [The host](#the-host-this-pc). The rest of
+The host is the owner's PC. Its details are in [The host](#the-host-this-pc). The rest of
 this page is about your end.
 
 > **Read this first if you are a Claude session.** The launcher is a WinForms window with
@@ -21,7 +21,7 @@ this page is about your end.
 |---|---|---|
 | OS | Windows 10/11, x64 | — |
 | Game | **Distant Worlds 2 on Steam, build ~~1.3.6.3~~ 1.3.8.4** *(corrected 2026-11-09: 1.3.8.4, verified against the installed `DistantWorlds2.exe` and Steam buildid 26240608)* | `(Get-Item "$env:ProgramFiles (x86)\Steam\steamapps\common\Distant Worlds 2\DistantWorlds2.exe").VersionInfo.FileVersion` — but see the note below the table |
-| **DLC** | **the same content packs as the host, installed and ticked in Steam** — the host has four: *Factions: Ikkuro and Dhayut*, *Factions: Quameno and Gizureans*, *Return of the Shakturi*, *Factions: Atuuk and Wekkarus* (not *Shadows Rising*) | run the launcher: its Log tab lists every pack at start (`Content packs installed: …`, then one line per pack saying *bundles on disk*, *unticked in Steam* or *bundles not on disk*). The host **refuses the join** of a player whose packs differ and both players see a dialog naming the packs and the side that has them. Fix: the joiner buys and installs the packs, or the host unticks the extra ones in Steam (*Distant Worlds 2 > Properties > DLC*) so both report the base game *(2026-11-09: mitch disabled all DLC for the sessions with Taylor, so both PCs run the base game; the lobby's content check (PR #8) must then show every pack NOT installed on both sides)* |
+| **DLC** | **the same content packs as the host, installed and ticked in Steam** — the host has four: *Factions: Ikkuro and Dhayut*, *Factions: Quameno and Gizureans*, *Return of the Shakturi*, *Factions: Atuuk and Wekkarus* (not *Shadows Rising*) | run the launcher: its Log tab lists every pack at start (`Content packs installed: …`, then one line per pack saying *bundles on disk*, *unticked in Steam* or *bundles not on disk*). The host **refuses the join** of a player whose packs differ and both players see a dialog naming the packs and the side that has them. Fix: the joiner buys and installs the packs, or the host unticks the extra ones in Steam (*Distant Worlds 2 > Properties > DLC*) so both report the base game *(2026-11-09, owner decision: all DLC disabled for the sessions with the second player, so both PCs run the base game; the lobby's content check (PR #8) must then show every pack NOT installed on both sides)* |
 | .NET SDK | **9.0 or later** | `dotnet --list-sdks` |
 | git | any | `git --version` |
 | GitHub access | **none needed** — the repo is public (since 2026-09-10; it was private when this page was written) | `git clone` works without signing in |
@@ -52,10 +52,12 @@ Program Files, and the host sends you its galaxy on join.
 ## Get the code
 
 ```powershell
-git clone https://github.com/mitchb6-lab/dw2-inspect.git
+git clone <project address> dw2-inspect
 cd dw2-inspect
 git rev-parse HEAD
 ```
+
+Put the address the host gives you in place of `<project address>`.
 
 **Both machines must build the SAME COMMIT.** Send the host that hash and compare. The
 handshake checks the game version and a protocol number, but the delta format
@@ -174,11 +176,10 @@ Plus: `git rev-parse HEAD`, your DW2 version, and how many files match
 The transport is plain TCP to the host's launcher on port **47800**. The address depends on
 where you are.
 
-**Same LAN as the host** — use the host's LAN address, `192.168.1.166` at the time of
-writing. The host's lobby lists its current addresses under **Your address** with a Copy
-button; ask for the one labelled LAN.
+**Same LAN as the host** — use the host's LAN address. The host's lobby lists its current
+addresses under **Your address** with a Copy button; ask for the one labelled LAN.
 
-**Anywhere else — use Tailscale.** The host's internet is **Starlink, which is behind
+**Anywhere else — use Tailscale.** The host's internet is **behind
 carrier-grade NAT: port forwarding is not possible, so a direct connection over the
 internet cannot work.** A virtual LAN is the only path, and neither end needs to change
 anything else: the joiner types the host's Tailscale address (`100.x.y.z`) instead of the
@@ -194,7 +195,7 @@ listening.
 
 ## The host (this PC)
 
-For mitch, or a session on the host machine. What the host has to have right, in the order
+For the owner, or a session on the host machine. What the host has to have right, in the order
 it will bite:
 
 1. **The firewall does not cover the launcher.** *(Found 2026-09-10.) **Resolved the same day,
@@ -209,13 +210,16 @@ it will bite:
    person, not by a Claude session):
 
    ```powershell
-   New-NetFirewallRule -DisplayName "Dw2Mp lobby (TCP 47800)" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 47800 -Program "C:\Users\mitch\OneDrive\Documents\dw2-inspect\src\Dw2MpLobby\bin\Debug\net9.0-windows\Dw2MpLobby.exe" -Profile Any
+   New-NetFirewallRule -DisplayName "Dw2Mp lobby (TCP 47800)" -Direction Inbound -Action Allow -Protocol TCP -LocalPort 47800 -Program "<project folder>\src\Dw2MpLobby\bin\Debug\net9.0-windows\Dw2MpLobby.exe" -Profile Any
    ```
+
+   `<project folder>` stands for the full path of this repo on the host PC; `-Program` takes no
+   relative path.
 
    Verify: `Get-NetFirewallRule -DisplayName "Dw2Mp lobby*" | Select-Object Enabled, Action`.
    The joiner's **Test** button is the end-to-end check.
 
-2. **NordVPN off.** On 2026-09-10 the NordLynx adapter held an address (`10.5.0.2`), which
+2. **NordVPN off.** On 2026-09-10 the NordLynx adapter held an address, which
    means it was connected. Disconnect it for the session.
 
 3. **Same commit as the joiner.** `git rev-parse HEAD` on both, compared.

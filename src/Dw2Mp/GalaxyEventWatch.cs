@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace Dw2Mp;
 
 /// <summary>
-/// Host: notices the big events a keyframe should follow (mitch, in chat 2026-11-10: "war
+/// Host: notices the big events a keyframe should follow (the owner, in chat 2026-11-10: "war
 /// declared or peace made, first contact, colony founded/lost, an empire eliminated").
 ///
 /// It reads a handful of facts from the live galaxy into a GalaxyEventCensus and lets the pure

@@ -52,9 +52,9 @@ The CLI, in `src/Dw2Inspect`:
 `docs/findings.md` records what has been learned with it, including why DW2 multiplayer
 cannot be modded in and why setting `PlayMode = Multiplayer` breaks the game.
 
-## Readable code -- mitch, 2026-10-26 (applies to every language here)
+## Readable code -- owner decision, 2026-10-26 (applies to every language here)
 
-Code must be readable and debuggable by a human, so mitch and outside programmers can troubleshoot it
+Code must be readable and debuggable by a human, so the owner and outside programmers can troubleshoot it
 by hand. This came from an experienced C++/Lua programmer who offered to help and declined because of
 dense one-liner code.
 

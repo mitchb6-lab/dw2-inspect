@@ -673,7 +673,7 @@ public static class NetSession
                         InjectCommand(payload);
                         break;
 
-                    // The desync popup (mitch, in chat 2026-11-10). A report only makes sense
+                    // The desync popup (the owner, in chat 2026-11-10). A report only makes sense
                     // at the host; a choice may come from either side; the outcome is the
                     // client's verification. Payload parsing lives in Desync and is defensive.
                     case Msg.DesyncReport when Role == NetRole.Host:
@@ -1657,7 +1657,7 @@ public static class NetSession
             string mineText = mine.Describe();
             _log($"# net[client]: structure diverged — host {hostText} vs mine {mineText} at host tick {hostTick}");
 
-            // mitch, in chat 2026-11-10: a detected desync raises the in-game popup (who
+            // The owner, in chat 2026-11-10: a detected desync raises the in-game popup (who
             // desynced; 1 save and quit, 2 attempt resync). The silent path below stays as
             // the fallback when the dialog API is not available.
             bool popupRaised = Desync.OnDivergenceConfirmed(hostTick, hostText, mineText);

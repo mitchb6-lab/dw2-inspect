@@ -36,8 +36,8 @@ into it.
 ### Where to get the files on this PC
 
 ```
-Lobby : C:\Users\mitch\OneDrive\Documents\dw2-inspect\src\Dw2MpLobby\bin\Debug\net9.0-windows\
-Mod   : C:\Users\mitch\OneDrive\Documents\dw2-inspect\src\Dw2Mp\bin\Debug\Dw2Mp.dll
+Lobby : <project folder>\src\Dw2MpLobby\bin\Debug\net9.0-windows\
+Mod   : <project folder>\src\Dw2Mp\bin\Debug\Dw2Mp.dll
 Saves : C:\Program Files (x86)\Steam\steamapps\common\Distant Worlds 2\data\SavedGames\
 ```
 
@@ -50,7 +50,7 @@ looks for the mod beside itself first.
 
 | | |
 |---|---|
-| **This PC's LAN address** | `192.168.1.166` |
+| **This PC's LAN address** | the entry labelled LAN under **Your address** in the lobby |
 | **Port** | `47800` (TCP) |
 
 **You do not need to look this up.** The lobby lists every address a joiner could use
@@ -359,7 +359,7 @@ frozen galaxy rather than a diverging one — worth knowing before you diagnose 
   launcher took over the transport, and only the game has a rule. Struck and corrected in
   place; the rule to add is on the new page.
 - Two more things the new page records that this one assumed: the host's internet is
-  Starlink (CGNAT — no port forwarding, so internet play needs Tailscale on both ends), and
+  behind CGNAT (no port forwarding, so internet play needs Tailscale on both ends), and
   NordVPN was connected on the day of writing.
 
 ### 2026-09-10 — the step-by-step above describes the OLD launch flow

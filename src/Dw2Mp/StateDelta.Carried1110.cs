@@ -17,7 +17,7 @@ namespace Dw2Mp;
 ///               not restored by a full state)
 ///     ships     40 differed in shields, 15 in energy, 11 in fuel, 19 in construction level
 ///
-/// plus the two mitch named that the first run could not measure (the host-side dump failed
+/// plus the two the owner named that the first run could not measure (the host-side dump failed
 /// before it reached empires): diplomatic relations and treaties, and empire cash.
 ///
 /// Five sections, appended to the delta AFTER fleets, so the older sections' wire layout is

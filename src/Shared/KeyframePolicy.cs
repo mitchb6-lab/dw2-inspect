@@ -132,7 +132,7 @@ public sealed class SyncSettings
 }
 
 /// <summary>
-/// When the host serves a full state (mitch, in chat 2026-11-10: "periodic keyframes ... every N
+/// When the host serves a full state (the owner, in chat 2026-11-10: "periodic keyframes ... every N
 /// minutes and right after big events ... respect the existing host-side floor").
 ///
 /// One instance on the host. It is told about every tick, every request and every event, and

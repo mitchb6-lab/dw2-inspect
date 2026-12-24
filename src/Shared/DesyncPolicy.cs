@@ -43,7 +43,7 @@ public sealed class DesyncWho
 }
 
 /// <summary>
-/// The pure logic behind the in-game desync popup (mitch, in chat 2026-11-10): "if there is a
+/// The pure logic behind the in-game desync popup (the owner, in chat 2026-11-10): "if there is a
 /// detected desync have an option come up that says who desynced. in the pop up lets have two
 /// options save and quit 1 attempt resync 2".
 ///

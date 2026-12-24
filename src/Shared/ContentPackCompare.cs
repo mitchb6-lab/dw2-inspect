@@ -72,7 +72,7 @@ public sealed class ContentPackDifference
 
     /// <summary>
     /// The sentence a player reads. Names every pack that differs and which side has it, e.g.
-    /// "Mitch (host) has Return of the Shakturi; Taylor does not." Null when compatible.
+    /// "Alex (host) has Return of the Shakturi; Robin does not." Null when compatible.
     /// </summary>
     public string Describe(string ourLabel, string theirLabel)
     {

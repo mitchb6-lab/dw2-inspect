@@ -160,7 +160,7 @@ public static class Determinism
         // NetSession reuses the apply path, so install it for either consumer.
         NetSession.Install(harmony, Log);
 
-        // The desync popup (mitch, in chat 2026-11-10): resolves the game's dialog API now,
+        // The desync popup (the owner, in chat 2026-11-10): resolves the game's dialog API now,
         // raises the popup when NetSession confirms a divergence.
         Desync.Install(Log);
 

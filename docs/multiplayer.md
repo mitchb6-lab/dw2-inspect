@@ -2041,7 +2041,7 @@ mutation failures**.
 
 ## Content parity, second pass: refused in the lobby, versions, and one comparison — 2026-11-09
 
-mitch re-enabled the four DLC on his PC and Taylor's PC probably owns none, so the
+The owner re-enabled the four DLC on their PC and the other player's PC probably owns none, so the
 2026-09-10 content check got its second pass before the next two-PC attempt. The lobby side
 is described in `lobby.md` (*Content packs are checked before anyone launches*); the
 mod-side changes are these.
@@ -2083,11 +2083,11 @@ SessionLog, no GameServer, nothing in the mod log. The harness met this three ti
 2026-11-09/10 — after `Environment.Exit` (now routed through `Determinism.ExitProcess`, which
 calls the game's own `RemoveSessionFile` first), and after runs the script had to end by force.
 
-**Decision (mitch, 2026-11-10): the harness may remove its OWN lock after a run it had to end
+**Owner decision, 2026-11-10: the harness may remove its OWN lock after a run it had to end
 by force, and nothing else.** Own means: no `DistantWorlds2` process is running, and the lock's
 `Session Started dd-MM-yyyy HH-mm-ss.fff` time falls inside that run's launch window. A lock
 found before any launch, or one with a time outside the window, is left for a human with the
-fail-fast message, because it may be a session mitch started. `Scripts/determinism-run.ps1` and
+fail-fast message, because it may be a session the owner started. `Scripts/determinism-run.ps1` and
 `Scripts/make-save.ps1` both apply this (`Remove-OwnSessionLock`) and log what they removed.
 
 Two more facts from the same night shaped the scripts. `--continue` loads the newest `.DWGame`
@@ -2160,7 +2160,7 @@ the joiner does not simulate and takes the host's state (full states plus deltas
 `mp/host-authoritative` does. The determinism harness remains the way to tell a harness or
 hash defect (cycle 1) from DW2 itself (later cycles).
 
-## Desync popup: who desynced, save and quit, attempt resync — mitch, in chat 2026-11-10
+## Desync popup: who desynced, save and quit, attempt resync — the owner, in chat 2026-11-10
 
 "if the game desyncs please bring up an in game error and try to add a resync feature and
 button to the game. lets do the usual if there is a detected desync have an option come up
@@ -2175,7 +2175,7 @@ Built on `fix/hash-noise-1110`, in `src\Dw2Mp\Desync.cs` with the pure logic in
   session file, host tick, both fingerprints, game time). The host pauses `GameServer` and
   both machines show the game's own two-button dialog
   (`UserInterfaceController.ShowMessageDialogCentered`, 9-argument overload, through
-  reflection like the rest of the mod): "DESYNC DETECTED — Taylor (joiner, slot 1) is out of
+  reflection like the rest of the mod): "DESYNC DETECTED — Robin (joiner, slot 1) is out of
   sync with the host's game at &lt;game time&gt; (host tick N)".
 - **1. Save and quit** saves `Desync-yyyyMMdd-HHmmss.DWGame` through `DWGame.SaveGame` (its
   own name, so the pinned harness save and the Autosave slots are never overwritten), reads
@@ -2222,10 +2222,10 @@ choice so a paused host is never left without a dialog; the host ignores served-
 within 600 ticks of the last except one per accepted desync choice; the three message cases
 honour the handshake block; the lobby strips `DW2MP_FORCE_DESYNC_AT_CYCLE` from the child
 environment unless `DW2MP_DEV=1`; and `SnapshotHash` skips its positional normalisation (and
-says so) on a game build other than 1.3.8.4. The popup keeps mitch's two options; a third button
-is his call.
+says so) on a game build other than 1.3.8.4. The popup keeps the owner's two options; a third button
+is their call.
 
-## Desync reduction: measured, then built — mitch, in chat 2026-11-10
+## Desync reduction: measured, then built — the owner, in chat 2026-11-10
 
 Five things asked for, to make desyncs less likely: measure what diverges, serve periodic
 keyframes, carry more state in deltas, make the desync check tolerant, and make pause the
@@ -2319,7 +2319,7 @@ The host serves a full state by itself (`src\Shared\KeyframePolicy.cs`, tested; 
 - **every N minutes of RUNNING game**, N from `%LOCALAPPDATA%\Dw2Mp\sync-settings.json`
   (`{ "keyframeMinutes": 5, "keyframeOnEvents": true }`; default 5, clamped to 1–120, 0 = off)
   or `DW2MP_KEYFRAME_MINUTES`. Paused time does not count: a paused galaxy has not changed
-  and every adoption costs the joiner native memory. (mitch asked for a default of 3; it
+  and every adoption costs the joiner native memory. (The owner asked for a default of 3; it
   was raised to 5 the same day, once the cost per adoption below had been measured.)
 - **after a big event**: war declared, peace made, first contact, a colony gained or lost, an
   empire eliminated. Detected by diffing a small census every summary (`GalaxyEventWatch`,

@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace Dw2Mp;
 
 /// <summary>
-/// The in-game answer to a detected desync (mitch, in chat 2026-11-10).
+/// The in-game answer to a detected desync (the owner, in chat 2026-11-10).
 ///
 /// Detection stays where it was: the client compares the host's structural fingerprint with
 /// its own on every StateSummary, and three mismatches in a row are a divergence. What changes

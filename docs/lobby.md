@@ -53,7 +53,7 @@ else is identical on both.
   "galaxy": { "stars": 30, "aiEmpires": 4, "seed": 12345 },
   "players": [
     {
-      "slot": 0, "name": "Mitch",
+      "slot": 0, "name": "Alex",
       "empire": { "name": "Terran Union", "raceId": 0, "governmentId": 0, "r": 40, "g": 90, "b": 200 },
       "lobbyProtocol": 2,
       "gameVersion": "1.3.6.3",
@@ -265,7 +265,7 @@ generated before the joiner's choices arrive cannot contain their empire.
 [CLIENT] Session received: 2 player(s), mode coop-shared, you are slot 1.
 
 HOST's view                                   CLIENT's view
-  slot 0: Mitch  — "Terran Union"      race=0   slot 0: Mitch  — "Terran Union"      race=0
+  slot 0: Alex   — "Terran Union"      race=0   slot 0: Alex   — "Terran Union"      race=0
   slot 1: Friend — "Ackdarian Compact" race=1   slot 1: Friend — "Ackdarian Compact" race=1
   mySlot=0                                      mySlot=1
 
@@ -313,7 +313,7 @@ command: **nobody needs to share a save file any more.**
 
 ```
 # session: mode=competitive players=2 mySlot=0 stars=15 ai=2 seed=4242
-#   slot 0: Mitch — Terran Union (race 0, gov 0)
+#   slot 0: Alex — Terran Union (race 0, gov 0)
 #   slot 1: Friend — Ackdarian Compact (race 1, gov 2)
 # makesave: empire for slot 0 — Terran Union (race 0, gov 0)
 # makesave: empire for slot 1 — Ackdarian Compact (race 1, gov 2)
@@ -413,7 +413,7 @@ containing exactly those empires:
 
 ```
 # session: mode=competitive players=2 mySlot=0 stars=15 ai=2 seed=4242
-#   slot 0: Mitch — Terran Union (race 0, gov 0)
+#   slot 0: Alex — Terran Union (race 0, gov 0)
 #   slot 1: Friend — Ackdarian Compact (race 1, gov 2)
 # makesave: empire for slot 0 — Terran Union (race 0, gov 0)
 # makesave: empire for slot 1 — Ackdarian Compact (race 1, gov 2)
@@ -503,7 +503,7 @@ Two process lessons from that hour:
 
 ## Content packs are checked before anyone launches — 2026-11-09
 
-**Why.** mitch re-enabled the four DLC in Steam; Taylor's PC probably owns none. The mod is
+**Why.** The owner re-enabled the four DLC in Steam; the other player's PC probably owns none. The mod is
 host-authoritative, so two PCs with different packs means a galaxy one of them cannot draw
 (the 2026-09-10 crash) or a load that stops at a dialog (2026-11-08). The 2026-09-10 check
 compared pack names from bundle files and disabled Start, but it had no protocol number of
@@ -552,7 +552,7 @@ parses the `.acf`. The mod's `Content` message format is unchanged, so the in-ga
 `NetSession.ProtocolVersion` stays 2; what changed in the mod is that a protocol or
 game-version mismatch in `Hello` now blocks state exchange the way a content mismatch did.
 
-**Example** -- what mitch's PC reported on 2026-11-09 (lobby Log tab):
+**Example** -- what the host PC reported on 2026-11-09 (lobby Log tab):
 
 ```
 Game build: 1.3.8.4+820e122338180652f8f6e544f665261b4b2acc47
@@ -564,10 +564,10 @@ Content packs installed: Factions - Ikkuro and Dhayut, Factions - Quameno and Gi
   Shadows Rising: NOT installed (bundles not on disk; Steam app 3989670)
 ```
 
-If Taylor joins with the base game, the host logs and Taylor's dialog says:
+If Robin joins with the base game, the host logs and Robin's dialog says:
 
-> Content packs differ. Mitch (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and
-> Dhayut, Factions - Quameno and Gizureans, Return of the Shakturi; Taylor does not. Both
+> Content packs differ. Alex (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and
+> Dhayut, Factions - Quameno and Gizureans, Return of the Shakturi; Robin does not. Both
 > players need the same DLC installed and ticked in Steam (Distant Worlds 2 > Properties > DLC).
 
 **Playing with the common set -- investigated, not built.** `DWGame.Initialize` decides each
@@ -587,9 +587,9 @@ base game.
 
 **Not verified here** (no game launch, one PC): the refusal between two lobbies on two PCs,
 and the in-game `Hello` refusal. When it is tried: the host's Log tab should show
-`REFUSED Taylor: Content packs differ. …` and go on listening; Taylor's lobby should show the
-dialog and have *Open lobby* enabled again; after Taylor fixes the DLC and joins again, the
-host should admit with `Taylor joined as … Game 1.3.8.4+…, content packs: …`.
+`REFUSED Robin: Content packs differ. …` and go on listening; Robin's lobby should show the
+dialog and have *Open lobby* enabled again; after Robin fixes the DLC and joins again, the
+host should admit with `Robin joined as … Game 1.3.8.4+…, content packs: …`.
 
 **What this check is, and is not.** It is **cooperative**: each launcher reports its own
 packs, build and protocol, and the other side believes it. It saves two honest players an

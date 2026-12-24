@@ -19,7 +19,7 @@ public readonly struct RelationFacts
 }
 
 /// <summary>
-/// The few facts about a galaxy whose change is a "big event" (mitch, in chat 2026-11-10: "war
+/// The few facts about a galaxy whose change is a "big event" (the owner, in chat 2026-11-10: "war
 /// declared or peace made, first contact, colony founded/lost, an empire eliminated"). The mod
 /// fills one of these from the live galaxy every few seconds; GalaxyEventDetector compares two.
 /// Plain data, no game types.
@@ -152,7 +152,7 @@ public enum PauseMirrorAction
 }
 
 /// <summary>
-/// Host-owned pause, the pure half (mitch, in chat 2026-11-10: "only the host's pause and speed
+/// Host-owned pause, the pure half (the owner, in chat 2026-11-10: "only the host's pause and speed
 /// count"). The joiner does not simulate, so its own pause state decides nothing about the
 /// galaxy; but DW2 still shows it, and DW2 sets it by itself (StartGameExisting pauses on every
 /// adoption, and an empire message auto-pauses). Left alone, the 2026-11-10 two-instance run

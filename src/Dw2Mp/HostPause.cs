@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace Dw2Mp;
 
 /// <summary>
-/// Host-owned pause and speed, on the joiner (mitch, in chat 2026-11-10: "verify that DW2's own
+/// Host-owned pause and speed, on the joiner (the owner, in chat 2026-11-10: "verify that DW2's own
 /// event auto-pause never pauses or desyncs the joiner, and that only the host's pause and
 /// speed count. Fix if not").
 ///

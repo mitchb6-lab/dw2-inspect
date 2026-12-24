@@ -208,9 +208,9 @@ function Get-NewestSave {
 }
 
 # The harness may remove ITS OWN session lock after a run it had to end by force, and nothing
-# else (mitch, 2026-11-10). Own means: no DistantWorlds2 process is running, and the lock's
+# else (owner decision, 2026-11-10). Own means: no DistantWorlds2 process is running, and the lock's
 # "Session Started" time falls inside this run's launch window. Anything else -- a lock from
-# before the launch, or from a session mitch started -- is left for a human with the fail-fast
+# before the launch, or from a session the owner started -- is left for a human with the fail-fast
 # message. DW2 writes the marker as "Session Started dd-MM-yyyy HH-mm-ss.fff".
 function Remove-OwnSessionLock {
     param(

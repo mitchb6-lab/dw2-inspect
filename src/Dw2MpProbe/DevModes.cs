@@ -6,7 +6,7 @@ using Dw2MpShared;
 namespace Dw2MpProbe;
 
 /// <summary>
-/// A lobby-free relay for two game instances on one PC (mitch, in chat 2026-11-10: "measure
+/// A lobby-free relay for two game instances on one PC (the owner, in chat 2026-11-10: "measure
 /// first"). The lobby is a WinForms window that nobody can drive unattended, and all it does
 /// for the games after launch is pump frames between two sockets. This does the same pumping
 /// from a console, so Scripts\net-twoinstance.ps1 can run a host and a joiner with no lobby.

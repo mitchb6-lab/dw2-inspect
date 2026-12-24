@@ -151,12 +151,12 @@ public static partial class Program
 
     private static void IdenticalInventoriesAreCompatible()
     {
-        var mine = MitchWithFourPacks();
-        var theirs = MitchWithFourPacks();
+        var mine = HostWithFourPacks();
+        var theirs = HostWithFourPacks();
 
         var difference = ContentPackCompare.Compare(mine, theirs);
         Check("compare: identical is compatible", difference.IsCompatible);
-        Check("compare: identical describes as null", difference.Describe("Mitch (host)", "Taylor") is null);
+        Check("compare: identical describes as null", difference.Describe("Alex (host)", "Robin") is null);
     }
 
     private static void PacksTheyHaveAndWeLackAreNamedOnTheirSide()
@@ -169,13 +169,13 @@ public static partial class Program
         Check("compare: nothing we have they lack", difference.WeHaveTheyLack.Count == 0);
         Check("compare: not compatible", !difference.IsCompatible);
 
-        var sentence = difference.Describe("Taylor", "Mitch (host)");
-        Check("compare: sentence names their side", sentence == "Mitch (host) has Return of the Shakturi; Taylor does not.", sentence);
+        var sentence = difference.Describe("Robin", "Alex (host)");
+        Check("compare: sentence names their side", sentence == "Alex (host) has Return of the Shakturi; Robin does not.", sentence);
     }
 
     private static void PacksWeHaveAndTheyLackAreNamedOnOurSide()
     {
-        var mine = MitchWithFourPacks();
+        var mine = HostWithFourPacks();
         var theirs = BaseGameOnly();
 
         var difference = ContentPackCompare.Compare(mine, theirs);
@@ -186,10 +186,10 @@ public static partial class Program
             difference.WeHaveTheyLack[2] == "Factions - Quameno and Gizureans" &&
             difference.WeHaveTheyLack[3] == "Return of the Shakturi");
 
-        var sentence = difference.Describe("Mitch (host)", "Taylor");
-        var expected = "Mitch (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and Dhayut, " +
-                       "Factions - Quameno and Gizureans, Return of the Shakturi; Taylor does not.";
-        Check("compare: the sentence mitch will read", sentence == expected, sentence);
+        var sentence = difference.Describe("Alex (host)", "Robin");
+        var expected = "Alex (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and Dhayut, " +
+                       "Factions - Quameno and Gizureans, Return of the Shakturi; Robin does not.";
+        Check("compare: the sentence the host will read", sentence == expected, sentence);
     }
 
     private static void DifferencesInBothDirectionsAreBothReported()
@@ -198,8 +198,8 @@ public static partial class Program
         var theirs = new List<ContentPackEntry> { Pack("Return of the Shakturi", installed: true) };
 
         var difference = ContentPackCompare.Compare(mine, theirs);
-        var sentence = difference.Describe("Mitch (host)", "Taylor");
-        var expected = "Mitch (host) has Shadows Rising; Taylor does not. Taylor has Return of the Shakturi; Mitch (host) does not.";
+        var sentence = difference.Describe("Alex (host)", "Robin");
+        var expected = "Alex (host) has Shadows Rising; Robin does not. Robin has Return of the Shakturi; Alex (host) does not.";
         Check("compare: both directions in one sentence", sentence == expected, sentence);
     }
 
@@ -231,8 +231,8 @@ public static partial class Program
         Check("compare: version differs is recorded", difference.VersionDiffers.Count == 1);
         Check("compare: version differs is not compatible", !difference.IsCompatible);
 
-        var sentence = difference.Describe("Mitch (host)", "Taylor");
-        var expected = "Return of the Shakturi is a different version (Mitch (host): 1480154476699251668, Taylor: 999).";
+        var sentence = difference.Describe("Alex (host)", "Robin");
+        var expected = "Return of the Shakturi is a different version (Alex (host): 1480154476699251668, Robin: 999).";
         Check("compare: version sentence names both versions", sentence == expected, sentence);
     }
 
@@ -262,7 +262,7 @@ public static partial class Program
 
     // ------------------------------------------------------------- Steam manifest
 
-    /// <summary>The shape of mitch's appmanifest_1531540.acf on 2026-11-09, with two DLC unticked for the test.</summary>
+    /// <summary>The shape of the host PC's appmanifest_1531540.acf on 2026-11-09, with two DLC unticked for the test.</summary>
     private const string SampleManifest = """
         "AppState"
         {
@@ -392,8 +392,8 @@ public static partial class Program
 
     private static void SanitiseStripsControlCharactersAndCaps()
     {
-        var cleaned = PeerText.Sanitise("Tay\nlor\u0001 \u007F", 64);
-        Check("text: control characters removed", cleaned == "Taylor", cleaned);
+        var cleaned = PeerText.Sanitise("Rob\nin\u0001 \u007F", 64);
+        Check("text: control characters removed", cleaned == "Robin", cleaned);
 
         Check("text: null becomes empty", PeerText.Sanitise(null, 10) == "");
         Check("text: trimmed", PeerText.Sanitise("  padded  ", 64) == "padded");
@@ -419,7 +419,7 @@ public static partial class Program
 
     private static void ASlotWithoutAnEmpireIsNotAPlayerSlot()
     {
-        var slot = GoodSlot("Taylor");
+        var slot = GoodSlot("Robin");
         slot.Empire = null;
 
         JoinPolicy.SanitiseSlot(slot);
@@ -434,7 +434,7 @@ public static partial class Program
         var problem = JoinPolicy.ValidateSlot(slot);
         Check("slot: blank player name is not a player slot", problem == "empty player name", problem);
 
-        var noEmpireName = GoodSlot("Taylor");
+        var noEmpireName = GoodSlot("Robin");
         noEmpireName.Empire.Name = "\u0001";
         JoinPolicy.SanitiseSlot(noEmpireName);
         var empireProblem = JoinPolicy.ValidateSlot(noEmpireName);
@@ -443,7 +443,7 @@ public static partial class Program
 
     private static void ASlotWithTooManyPacksIsNotAPlayerSlot()
     {
-        var slot = GoodSlot("Taylor");
+        var slot = GoodSlot("Robin");
         for (int i = 0; i <= JoinPolicy.MaxContentPacks; i++)
         {
             slot.ContentPacks.Add($"Pack {i}");
@@ -453,7 +453,7 @@ public static partial class Program
         var problem = JoinPolicy.ValidateSlot(slot);
         Check("slot: more packs than the cap is not a player slot", problem is not null && problem.StartsWith("too many content packs"), problem);
 
-        var manyDetails = GoodSlot("Taylor");
+        var manyDetails = GoodSlot("Robin");
         for (int i = 0; i <= JoinPolicy.MaxContentPacks; i++)
         {
             manyDetails.ContentPackDetails.Add(Pack($"Pack {i}", installed: true));
@@ -463,7 +463,7 @@ public static partial class Program
         var detailsProblem = JoinPolicy.ValidateSlot(manyDetails);
         Check("slot: more details than the cap is not a player slot", detailsProblem is not null && detailsProblem.StartsWith("too many content pack details"), detailsProblem);
 
-        var nullDetail = GoodSlot("Taylor");
+        var nullDetail = GoodSlot("Robin");
         nullDetail.ContentPackDetails.Add(null);
         JoinPolicy.SanitiseSlot(nullDetail);
         Check("slot: a null detail is not a player slot", JoinPolicy.ValidateSlot(nullDetail) == "a null content pack detail");
@@ -471,7 +471,7 @@ public static partial class Program
 
     private static void AGoodSlotIsAPlayerSlot()
     {
-        var slot = GoodSlot("Taylor");
+        var slot = GoodSlot("Robin");
         JoinPolicy.SanitiseSlot(slot);
         Check("slot: a good slot passes", JoinPolicy.ValidateSlot(slot) is null);
 
@@ -481,7 +481,7 @@ public static partial class Program
 
     private static void SanitiseSlotCapsAndStripsEveryPeerString()
     {
-        var slot = GoodSlot("Tay\nlor" + new string('!', 200));
+        var slot = GoodSlot("Rob\nin" + new string('!', 200));
         slot.Empire.Name = "Em\rpire" + new string('!', 200);
         slot.GameVersion = "1.3\n.8.4";
         slot.ContentPacks = null;
@@ -505,8 +505,8 @@ public static partial class Program
 
     private static void MatchingSlotsAreAdmitted()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
         Check("policy: matching slots are admitted", reason is null, reason);
         Check("policy: matching slots raise no warning", JoinPolicy.GameVersionWarning(host, joiner) is null);
@@ -514,27 +514,27 @@ public static partial class Program
 
     private static void AnOlderLauncherIsRefusedBeforeAnythingElse()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         joiner.LobbyProtocol = 0;
         joiner.ContentPackDetails.Clear();
         joiner.GameVersion = "0.0.0.1";
 
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
         Check("policy: protocol-1 joiner refused first", reason is not null && reason.Contains("lobby protocol 1 or older"), reason);
-        Check("policy: the sentence names both sides", reason is not null && reason.Contains("Taylor's launcher") && reason.Contains("Mitch (host)"));
+        Check("policy: the sentence names both sides", reason is not null && reason.Contains("Robin's launcher") && reason.Contains("Alex (host)"));
     }
 
     private static void AProtocol2SlotWithoutDetailsIsRefused()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         joiner.ContentPackDetails.Clear();
 
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
         Check("policy: protocol-2 slot with no details is refused", reason is not null && reason.Contains("sent no content-pack details"), reason);
 
-        var nullDetails = GoodSlot("Taylor");
+        var nullDetails = GoodSlot("Robin");
         nullDetails.ContentPackDetails = null;
         var nullReason = JoinPolicy.ReasonToRefuse(host, nullDetails);
         Check("policy: null details refused the same way", nullReason is not null && nullReason.Contains("sent no content-pack details"));
@@ -542,8 +542,8 @@ public static partial class Program
 
     private static void DifferentGameBuildsAreRefused()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         joiner.GameVersion = "1.3.6.3";
 
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
@@ -553,27 +553,27 @@ public static partial class Program
 
     private static void AnUnknownGameBuildIsAWarningNotARefusal()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         joiner.GameVersion = "unknown";
 
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
         Check("policy: unknown build is not refused", reason is null, reason);
 
         var warning = JoinPolicy.GameVersionWarning(host, joiner);
-        Check("policy: unknown build is warned about, naming the side", warning is not null && warning.Contains("Taylor"), warning);
+        Check("policy: unknown build is warned about, naming the side", warning is not null && warning.Contains("Robin"), warning);
     }
 
     private static void DifferentPacksAreRefusedNamingBothSides()
     {
-        var host = GoodSlot("Mitch");
-        var joiner = GoodSlot("Taylor");
+        var host = GoodSlot("Alex");
+        var joiner = GoodSlot("Robin");
         joiner.ContentPackDetails = BaseGameOnly();
         joiner.ContentPacks = new List<string>();
 
         var reason = JoinPolicy.ReasonToRefuse(host, joiner);
-        var expectedStart = "Content packs differ. Mitch (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and Dhayut, " +
-                            "Factions - Quameno and Gizureans, Return of the Shakturi; Taylor does not.";
+        var expectedStart = "Content packs differ. Alex (host) has Factions - Atuuk and Wekkarus, Factions - Ikkuro and Dhayut, " +
+                            "Factions - Quameno and Gizureans, Return of the Shakturi; Robin does not.";
         Check("policy: different packs refused naming both sides", reason is not null && reason.StartsWith(expectedStart), reason);
         Check("policy: the fix is in the sentence", reason is not null && reason.Contains("Properties > DLC"));
     }
@@ -616,11 +616,11 @@ public static partial class Program
     private static void AGoodSessionIsAccepted()
     {
         var session = GoodSession();
-        session.Players[1].Name = "Tay\nlor";
+        session.Players[1].Name = "Rob\nin";
 
         var problem = JoinPolicy.ValidateSession(session);
         Check("session: a good session is accepted", problem is null, problem);
-        Check("session: its slots were sanitised on the way", session.Players[1].Name == "Taylor", session.Players[1].Name);
+        Check("session: its slots were sanitised on the way", session.Players[1].Name == "Robin", session.Players[1].Name);
     }
 
     // ------------------------------------------------------------- snapshot hash writer
@@ -769,10 +769,10 @@ public static partial class Program
 
     private static void DesyncPopupNamesWhoDesynced()
     {
-        var joiner = new DesyncWho { PlayerName = "Taylor", Slot = 1, IsHost = false };
+        var joiner = new DesyncWho { PlayerName = "Robin", Slot = 1, IsHost = false };
         var text = DesyncPolicy.Describe(joiner, "2026-11-10 06:47:03", 2000);
         Check("desync: text names the joiner, slot, time and tick",
-            text == "Taylor (joiner, slot 1) is out of sync with the host's game at 2026-11-10 06:47:03 (host tick 2000).", text);
+            text == "Robin (joiner, slot 1) is out of sync with the host's game at 2026-11-10 06:47:03 (host tick 2000).", text);
 
         var unnamedHost = new DesyncWho { PlayerName = "", Slot = -1, IsHost = true };
         Check("desync: an unnamed host is 'the host'", unnamedHost.Describe() == "the host (host)", unnamedHost.Describe());
@@ -900,10 +900,10 @@ public static partial class Program
 
     // ------------------------------------------------------------- helpers
 
-    /// <summary>A protocol-2 slot as mitch's launcher would send it on 2026-11-09, under the given name.</summary>
+    /// <summary>A protocol-2 slot as the host's launcher would send it on 2026-11-09, under the given name.</summary>
     private static PlayerSlot GoodSlot(string name)
     {
-        var details = MitchWithFourPacks();
+        var details = HostWithFourPacks();
         var slot = new PlayerSlot
         {
             Slot = 0,
@@ -919,10 +919,10 @@ public static partial class Program
 
     private static SessionDescriptor GoodSession()
     {
-        var host = GoodSlot("Mitch");
+        var host = GoodSlot("Alex");
         host.Slot = 0;
 
-        var joiner = GoodSlot("Taylor");
+        var joiner = GoodSlot("Robin");
         joiner.Slot = 1;
 
         var session = new SessionDescriptor
@@ -945,8 +945,8 @@ public static partial class Program
         return entry;
     }
 
-    /// <summary>What mitch's PC reported on 2026-11-09: four packs on, Shadows Rising off.</summary>
-    private static List<ContentPackEntry> MitchWithFourPacks()
+    /// <summary>What the host PC reported on 2026-11-09: four packs on, Shadows Rising off.</summary>
+    private static List<ContentPackEntry> HostWithFourPacks()
     {
         var packs = new List<ContentPackEntry>
         {

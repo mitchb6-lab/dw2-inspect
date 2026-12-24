@@ -1,0 +1,18 @@
+<Project>
+
+  <!--
+    Applies to every project under src\.
+
+    The compiler writes the full path of the build folder into each DLL (where its .pdb was)
+    and into the .pdb (every source file). The launcher and the mod are handed to other
+    players, so that path would tell them the Windows user name and folders of whoever built
+    them. PathMap writes /_/src/ in its place.
+  -->
+  <PropertyGroup>
+    <PathMap>$(MSBuildThisFileDirectory)=/_/src/</PathMap>
+
+    <!-- Off, because it writes the address of the git remote, account name included, into the .pdb. -->
+    <EnableSourceLink>false</EnableSourceLink>
+  </PropertyGroup>
+
+</Project>

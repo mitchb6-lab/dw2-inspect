@@ -255,7 +255,7 @@ public sealed class SyncCheckResult
 }
 
 /// <summary>
-/// The tolerance rules of the desync check (mitch, in chat 2026-11-10: "tolerates known latency
+/// The tolerance rules of the desync check (the owner, in chat 2026-11-10: "tolerates known latency
 /// ... only a sustained real mismatch raises the popup").
 ///
 ///   NOT COMPARABLE  the summary was built against a different full state than the joiner has

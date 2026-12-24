@@ -6,7 +6,7 @@ using HarmonyLib;
 namespace Dw2Mp;
 
 /// <summary>
-/// Dev measurement (mitch, in chat 2026-11-10: "measure first"): write what this side's galaxy
+/// Dev measurement (the owner, in chat 2026-11-10: "measure first"): write what this side's galaxy
 /// holds at a host tick, so the host's file and the client's file for the SAME tick can be
 /// diffed field by field. The diff is what ranks which state deltas should carry next.
 ///

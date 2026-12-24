@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
     A lobby-free two-instance session on one PC: a host DW2, a joiner DW2 and a console relay
-    between them. Written 2026-11-10 for mitch's "measure first" step of the desync work.
+    between them. Written 2026-11-10 for the owner's "measure first" step of the desync work.
 
 .DESCRIPTION
     The lobby (src\Dw2MpLobby) is a WinForms window, so nobody can drive it unattended. After it
@@ -89,7 +89,7 @@ function Find-GamePath {
 }
 
 # The harness may remove ITS OWN session lock after a run it had to end by force, and nothing
-# else (mitch, 2026-11-10; same rule as determinism-run.ps1). Own means: no DistantWorlds2
+# else (owner decision, 2026-11-10; same rule as determinism-run.ps1). Own means: no DistantWorlds2
 # process is running, and the lock's "Session Started" time falls inside this run's window.
 function Remove-OwnSessionLock {
     param(

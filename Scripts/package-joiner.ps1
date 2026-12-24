@@ -69,7 +69,7 @@ $versionLines = @(
     "DW2 build:  $gameBuild (the host's install when this was built; both players need the same build)",
     "",
     "Unzip anywhere and run Dw2MpLobby.exe. Keep Dw2Mp.dll beside it.",
-    "Setup and troubleshooting: docs/second-machine.md in https://github.com/mitchb6-lab/dw2-inspect"
+    "Setup and troubleshooting: docs/second-machine.md in the dw2-inspect project"
 )
 Set-Content -Path (Join-Path $stagingFolder "VERSION.txt") -Value $versionLines -Encoding UTF8
 
